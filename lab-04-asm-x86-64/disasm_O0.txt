@@ -1,0 +1,120 @@
+
+Can't get contents for section '.debug_str'.
+
+build/t1_O0.o:     file format pe-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <add(int, int)>:
+   0:	55                   	push   rbp
+   1:	48 89 e5             	mov    rbp,rsp
+   4:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+   7:	89 55 18             	mov    DWORD PTR [rbp+0x18],edx
+   a:	8b 55 10             	mov    edx,DWORD PTR [rbp+0x10]
+   d:	8b 45 18             	mov    eax,DWORD PTR [rbp+0x18]
+  10:	01 d0                	add    eax,edx
+  12:	5d                   	pop    rbp
+  13:	c3                   	ret
+
+0000000000000014 <mul_add(long long, long long, long long)>:
+  14:	55                   	push   rbp
+  15:	48 89 e5             	mov    rbp,rsp
+  18:	48 89 4d 10          	mov    QWORD PTR [rbp+0x10],rcx
+  1c:	48 89 55 18          	mov    QWORD PTR [rbp+0x18],rdx
+  20:	4c 89 45 20          	mov    QWORD PTR [rbp+0x20],r8
+  24:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+  28:	48 0f af 45 18       	imul   rax,QWORD PTR [rbp+0x18]
+  2d:	48 89 c2             	mov    rdx,rax
+  30:	48 8b 45 20          	mov    rax,QWORD PTR [rbp+0x20]
+  34:	48 01 d0             	add    rax,rdx
+  37:	5d                   	pop    rbp
+  38:	c3                   	ret
+
+0000000000000039 <max_of(int, int)>:
+  39:	55                   	push   rbp
+  3a:	48 89 e5             	mov    rbp,rsp
+  3d:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  40:	89 55 18             	mov    DWORD PTR [rbp+0x18],edx
+  43:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+  46:	3b 45 18             	cmp    eax,DWORD PTR [rbp+0x18]
+  49:	7e 05                	jle    50 <max_of(int, int)+0x17>
+  4b:	8b 45 10             	mov    eax,DWORD PTR [rbp+0x10]
+  4e:	eb 03                	jmp    53 <max_of(int, int)+0x1a>
+  50:	8b 45 18             	mov    eax,DWORD PTR [rbp+0x18]
+  53:	5d                   	pop    rbp
+  54:	c3                   	ret
+
+0000000000000055 <sum_to(int)>:
+  55:	55                   	push   rbp
+  56:	48 89 e5             	mov    rbp,rsp
+  59:	48 83 ec 10          	sub    rsp,0x10
+  5d:	89 4d 10             	mov    DWORD PTR [rbp+0x10],ecx
+  60:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+  67:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+  6e:	eb 0a                	jmp    7a <sum_to(int)+0x25>
+  70:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  73:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+  76:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+  7a:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  7d:	3b 45 10             	cmp    eax,DWORD PTR [rbp+0x10]
+  80:	7e ee                	jle    70 <sum_to(int)+0x1b>
+  82:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  85:	48 83 c4 10          	add    rsp,0x10
+  89:	5d                   	pop    rbp
+  8a:	c3                   	ret
+
+000000000000008b <main>:
+  8b:	55                   	push   rbp
+  8c:	48 89 e5             	mov    rbp,rsp
+  8f:	48 83 ec 50          	sub    rsp,0x50
+  93:	e8 00 00 00 00       	call   98 <main+0xd>
+  98:	c7 45 fc 44 33 22 11 	mov    DWORD PTR [rbp-0x4],0x11223344
+  9f:	c7 45 f8 ff ff ff ff 	mov    DWORD PTR [rbp-0x8],0xffffffff
+  a6:	c6 45 f7 c8          	mov    BYTE PTR [rbp-0x9],0xc8
+  aa:	0f b6 45 f7          	movzx  eax,BYTE PTR [rbp-0x9]
+  ae:	88 45 f6             	mov    BYTE PTR [rbp-0xa],al
+  b1:	ba 03 00 00 00       	mov    edx,0x3
+  b6:	b9 02 00 00 00       	mov    ecx,0x2
+  bb:	e8 40 ff ff ff       	call   0 <add(int, int)>
+  c0:	89 45 f0             	mov    DWORD PTR [rbp-0x10],eax
+  c3:	41 b8 64 00 00 00    	mov    r8d,0x64
+  c9:	ba 07 00 00 00       	mov    edx,0x7
+  ce:	b9 06 00 00 00       	mov    ecx,0x6
+  d3:	e8 3c ff ff ff       	call   14 <mul_add(long long, long long, long long)>
+  d8:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  dc:	ba 04 00 00 00       	mov    edx,0x4
+  e1:	b9 fb ff ff ff       	mov    ecx,0xfffffffb
+  e6:	e8 4e ff ff ff       	call   39 <max_of(int, int)>
+  eb:	89 45 e4             	mov    DWORD PTR [rbp-0x1c],eax
+  ee:	b9 0a 00 00 00       	mov    ecx,0xa
+  f3:	e8 5d ff ff ff       	call   55 <sum_to(int)>
+  f8:	89 45 e0             	mov    DWORD PTR [rbp-0x20],eax
+  fb:	0f be 55 f6          	movsx  edx,BYTE PTR [rbp-0xa]
+  ff:	44 0f b6 4d f7       	movzx  r9d,BYTE PTR [rbp-0x9]
+ 104:	44 8b 45 f8          	mov    r8d,DWORD PTR [rbp-0x8]
+ 108:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+ 10b:	48 8d 0d 00 00 00 00 	lea    rcx,[rip+0x0]        # 112 <main+0x87>
+ 112:	89 54 24 20          	mov    DWORD PTR [rsp+0x20],edx
+ 116:	89 c2                	mov    edx,eax
+ 118:	e8 00 00 00 00       	call   11d <main+0x92>
+ 11d:	44 8b 4d e4          	mov    r9d,DWORD PTR [rbp-0x1c]
+ 121:	4c 8b 45 e8          	mov    r8,QWORD PTR [rbp-0x18]
+ 125:	8b 45 f0             	mov    eax,DWORD PTR [rbp-0x10]
+ 128:	48 8d 0d 18 00 00 00 	lea    rcx,[rip+0x18]        # 147 <main+0xbc>
+ 12f:	8b 55 e0             	mov    edx,DWORD PTR [rbp-0x20]
+ 132:	89 54 24 20          	mov    DWORD PTR [rsp+0x20],edx
+ 136:	89 c2                	mov    edx,eax
+ 138:	e8 00 00 00 00       	call   13d <main+0xb2>
+ 13d:	b8 00 00 00 00       	mov    eax,0x0
+ 142:	48 83 c4 50          	add    rsp,0x50
+ 146:	5d                   	pop    rbp
+ 147:	c3                   	ret
+ 148:	90                   	nop
+ 149:	90                   	nop
+ 14a:	90                   	nop
+ 14b:	90                   	nop
+ 14c:	90                   	nop
+ 14d:	90                   	nop
+ 14e:	90                   	nop
+ 14f:	90                   	nop
