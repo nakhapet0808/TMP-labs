@@ -1,0 +1,265 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Бинарное дерево поиска</title><style>*{box-sizing:border-box}html{background:#eff3f5;color:#172c39;font:17px/1.58 "Segoe UI",sans-serif}body{margin:0 auto;width:min(100%,1040px);background:white}header,main{padding:42px 6%}header{background:#112e40;color:white;border-top:6px solid #45c3ac}header p{font-size:19px;color:#d1e6ee;margin-bottom:0;max-width:76ch}h1{font-size:clamp(30px,5vw,47px);line-height:1.13;letter-spacing:-.03em;margin:20px 0}h2{font-size:25px;line-height:1.23;color:#124c5f;letter-spacing:-.018em;border-top:1px solid #cadae0;margin:40px 0 16px;padding-top:22px}main>h2:first-child{margin-top:0;border:0;padding:0}b.tag{color:#7de2cd;letter-spacing:.13em;font-size:14px}p{margin:12px 0}p.meta{font-size:15px;color:#51687b;border-bottom:1px solid #cadae0;padding-bottom:18px}pre{background:#102838;color:#edf8fb;padding:18px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace}table{width:100%;border-collapse:collapse;font-size:15px;margin:18px 0;overflow-wrap:anywhere}td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #cedce1}th{background:#165363;color:#fff}tr:nth-child(odd) td{background:#f0f6f7}details{margin:10px 0}summary{cursor:pointer;color:#115267;padding:10px 14px;background:#edf5f6;border-radius:4px;font-weight:600;overflow-wrap:anywhere}img{width:100%;display:block;border:1px solid #d5e0e5}figure{margin:20px 0 32px}figcaption{font-size:15px;color:#425f70;margin-top:8px}article{break-before:page}a{color:#08596c;text-decoration:none}a:hover{text-decoration:underline}nav a{display:block;border-bottom:1px solid #cde0e3;padding:15px 0;font-weight:600}nav small{display:block;color:#546a75;font-size:15px;font-weight:400}button{background:#d6f7ef;border:0;padding:9px 18px;font:inherit;border-radius:5px;cursor:pointer}footer{padding:18px 6%;background:#eff5f5}h3{margin:20px 0 10px} @media(max-width:600px){html{font-size:16px}main,header{padding:24px 4%}td,th{font-size:12px;padding:5px}pre{font-size:12px}}@media print{html,body,header,pre,th{background:white;color:black}header p,b.tag{color:#14374a}header,main{padding:0}header{border:0}footer,button,nav{display:none}figure,tr{break-inside:avoid}h2,summary{break-after:avoid}pre{font-size:9pt}p,td,th{font-size:11pt}details{break-inside:auto}}
+input{max-width:100%;font:inherit;border:0;border-bottom:1px solid #9ab5bd;color:#113e52;padding:6px 0;background:transparent}input::placeholder{color:#54717c}p.meta{border-bottom:0;padding-bottom:0} @media print{input::placeholder{color:transparent}}</style><body><header id="lab1"><b class="tag">ТМП &nbsp; / &nbsp; РАБОТА 01 &nbsp; / &nbsp; 2026</b><h1>Бинарное дерево поиска</h1><p>Прочитать числа, построить дерево в заданном порядке и вычислить две суммы без корня.</p></header><main><p class="meta">Студент <input data-f="name" value="Нахапетов Никита Евгеньевич" placeholder="Фамилия Имя Отчество" size="29" aria-label="ФИО"> &nbsp; Группа <input data-f="group" placeholder="Группа" size="9" aria-label="Группа"> &nbsp; Дата <input data-f="date" value="16.12.2026" placeholder="ДД.ММ.ГГГГ" size="10" aria-label="Дата"></p><h2>Запуск</h2><pre>build.bat
+program.exe
+program.exe tests\valid.txt output.txt
+python -X utf8 verify.py</pre><h2>Из файла в дерево</h2><p>Без параметров программа читает input.bin и создаёт result.txt. Допустимы и два пути в командной строке. Расширение .bin здесь обозначает файл с текстовыми числами. Знаки + и − допустимы только перед цифрами. Даже перевод строки после последнего числа считается ошибкой. Пустой файл допустим, а одиночный разделитель задаёт два пустых элемента.</p><p>Пример 8|3|10|1|6|14|4|7|13 даёт слева 3 + 1 + 6 + 4 + 7 = 21 и справа 10 + 14 + 13 = 37. Ещё одна восьмёрка попадает вправо и меняет только вторую сумму до 45. Дубликаты могут разделяться промежуточными узлами.</p><h2>Проверка границ</h2><p>В отрицательной части диапазона int допустимо значение −2147483648. Для проверки модуля числа используется расширенный тип. Перед каждым сложением проверяется, помещается ли результат в long long. Если промежуточное значение вышло бы за границы, программа сообщает об ошибке, даже если последующие числа могли бы вернуть сумму в диапазон.</p><p>Вставка, обход и удаление выполнены без рекурсии. На цепочке из 12 000 узлов получено 71 994 000 справа. Время построения на отсортированных данных по-прежнему квадратичное. Файл и вектор чисел занимают память пропорционально входу.</p><h2>Пояснения к коду</h2><p>explicit исключает неявное превращение числа в Node. const string&amp; передаёт строку без копирования и запрещает изменение через ссылку. Node*&amp; позволяет заменить сам указатель вызывающей стороны. const Node* позволяет читать узел без записи через данный указатель.</p><p>string::npos означает отсутствие следующего разделителя. catch (...) освобождает частичное дерево при любой ошибке построения. throw без аргумента повторно передаёт исходное исключение. Если buildTree завершилась исключением, присваивания в main ещё не было.</p><p>static_cast&lt;long long&gt; расширяет значение перед расчётом. ios::trunc очищает старый результат только после успешного разбора. Состояние потока проверяется и после закрытия, поскольку запись может сорваться при сбросе буфера.</p><h2>Вывод</h2><p>Все примеры основной таблицы дали нужные суммы. При ошибке формата выводится номер элемента, а существующий файл результата остаётся без изменений. Подробный протокол включает пустой ввод, повторения, границы int и ошибки открытия файлов.</p><h2>Протоколы</h2><details><summary>results.txt</summary><pre>PASS default input.bin -&gt; result.txt
+PASS &#x27;&#x27; 0 0
+PASS &#x27;5&#x27; 0 0
+PASS &#x27;5|3|7&#x27; 3 7
+PASS &#x27;5|5|5&#x27; 0 10
+PASS &#x27;0|-2|+3|-2|0&#x27; -4 3
+PASS &#x27;1|2|3|4|5&#x27; 0 14
+PASS &#x27;5|4|3|2|1&#x27; 10 0
+PASS &#x27;8|3|10|1|6|14|4|7|13&#x27; 21 37
+PASS &#x27;8|3|10|1|6|14|4|7|13|8&#x27; 21 45
+PASS &#x27;0|-2147483648|2147483647&#x27; -2147483648 2147483647
+PASS &#x27;1|2147483647|2147483647&#x27; 0 4294967294
+PASS &#x27;-3|-7|0|2|-1&#x27; -7 1
+PASS &#x27;42&#x27; 0 0
+PASS &#x27;|1&#x27; Ошибка в элементе №1: пустой элемент.
+PASS &#x27;1|&#x27; Ошибка в элементе №2: пустой элемент.
+PASS &#x27;1||2&#x27; Ошибка в элементе №2: пустой элемент.
+PASS &#x27;1|+|2&#x27; Ошибка в элементе №2: после знака нет цифр.
+PASS &#x27;1|2a|3&#x27; Ошибка в элементе №2: недопустимый символ.
+PASS &#x27;1| 2|3&#x27; Ошибка в элементе №2: недопустимый символ.
+PASS &#x27;1|2.5|3&#x27; Ошибка в элементе №2: недопустимый символ.
+PASS &#x27;1|2\n&#x27; Ошибка в элементе №2: недопустимый символ.
+PASS &#x27;2147483648&#x27; Ошибка в элементе №1: число выходит за диапазон int.
+PASS &#x27;-2147483649&#x27; Ошибка в элементе №1: число выходит за диапазон int.
+PASS &#x27;2|3|-&#x27; Ошибка в элементе №3: после знака нет цифр.
+PASS Ошибка открытия входного файла: C:\Users\student\AppData\Local\Temp\tmp2gzhf66t\none
+PASS Ошибка открытия выходного файла: C:\Users\student\AppData\Local\Temp\tmp2gzhf66t\out\none
+PASS 12000 sorted nodes, right_sum=71994000
+</pre></details><details><summary>build_log.txt</summary><pre>**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: &#x27;x64&#x27;
+main.cpp
+</pre></details><h2>Исходные тексты</h2><details><summary>main.cpp</summary><pre>// Итоговая программа практикума: бинарное дерево поиска.
+// Читает числа из input.bin (разделитель &#x27;|&#x27;), строит BST,
+// пишет в result.txt суммы левого и правого поддеревьев корня.
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;stdexcept&gt;
+#include &lt;climits&gt;
+#ifdef _WIN32
+#include &lt;windows.h&gt;
+#endif
+
+using namespace std;
+
+struct Node {
+    int value;
+    Node* left;
+    Node* right;
+    explicit Node(int v) {
+        value = v;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+
+// проверка что символ цифра
+bool isDigit(char c) {
+    return c &gt;= &#x27;0&#x27; &amp;&amp; c &lt;= &#x27;9&#x27;;
+}
+
+// строгое преобразование одного элемента в int
+int parseNumber(const string&amp; token, size_t position) {
+    if (token.empty()) {
+        throw runtime_error(&quot;Ошибка в элементе №&quot; + to_string(position) + &quot;: пустой элемент.&quot;);
+    }
+    size_t start = 0;
+    if (token[0] == &#x27;+&#x27; || token[0] == &#x27;-&#x27;) {
+        start = 1;
+    }
+    if (start == token.size()) {
+        throw runtime_error(&quot;Ошибка в элементе №&quot; + to_string(position) + &quot;: после знака нет цифр.&quot;);
+    }
+    for (size_t i = start; i &lt; token.size(); i++) {
+        if (!isDigit(token[i])) {
+            throw runtime_error(&quot;Ошибка в элементе №&quot; + to_string(position) + &quot;: недопустимый символ.&quot;);
+        }
+    }
+    // проверяем диапазон int вручную, чтобы не полагаться на исключения stoi
+    long long value = 0;
+    for (size_t i = start; i &lt; token.size(); i++) {
+        value = value * 10 + (token[i] - &#x27;0&#x27;);
+        if (value &gt; (token[0] == &#x27;-&#x27; ? -(long long)INT_MIN : INT_MAX)) {
+            throw runtime_error(&quot;Ошибка в элементе №&quot; + to_string(position) + &quot;: число выходит за диапазон int.&quot;);
+        }
+    }
+    if (token[0] == &#x27;-&#x27;) value = -value;
+    return (int)value;
+}
+
+// чтение всего файла посимвольно в бинарном режиме
+string readTextFile(const string&amp; filename) {
+    ifstream file(filename, ios::binary);
+    if (!file.is_open()) {
+        throw runtime_error(&quot;Ошибка открытия входного файла: &quot; + filename);
+    }
+    string data;
+    char c;
+    while (file.get(c)) {
+        data.push_back(c);
+    }
+    if (file.bad() || !file.eof()) throw runtime_error(&quot;Ошибка чтения: &quot; + filename);
+    return data;
+}
+
+// разбиваем строку по &#x27;|&#x27; и проверяем каждый элемент
+vector&lt;int&gt; parseSequence(const string&amp; data) {
+    vector&lt;int&gt; values;
+    if (data.empty()) return values;
+    size_t start = 0;
+    size_t position = 1;
+    while (true) {
+        size_t sep = data.find(&#x27;|&#x27;, start);
+        string token;
+        if (sep == string::npos) {
+            token = data.substr(start);
+        } else {
+            token = data.substr(start, sep - start);
+        }
+        values.push_back(parseNumber(token, position));
+        if (sep == string::npos) break;
+        start = sep + 1;
+        position++;
+    }
+    return values;
+}
+
+vector&lt;int&gt; readNumbers(const string&amp; filename) {
+    return parseSequence(readTextFile(filename));
+}
+
+// Равные ключи идут вправо. Итеративная вставка работает и для длинной цепочки.
+void insertNode(Node*&amp; root, int value) {
+    Node** link = &amp;root;
+    while (*link) {
+        Node* cur = *link;
+        link = value &lt; cur-&gt;value ? &amp;cur-&gt;left : &amp;cur-&gt;right;
+    }
+    *link = new Node(value);
+}
+
+// Повороты освобождают дерево без рекурсии и без выделения памяти при ошибке.
+void destroyTree(Node* root) {
+    while (root) {
+        if (root-&gt;left) {
+            Node* child = root-&gt;left;
+            root-&gt;left = child-&gt;right;
+            child-&gt;right = root;
+            root = child;
+        } else {
+            Node* next = root-&gt;right;
+            delete root;
+            root = next;
+        }
+    }
+}
+
+Node* buildTree(const vector&lt;int&gt;&amp; values) {
+    Node* root = nullptr;
+    try {
+        for (int v : values) insertNode(root, v);
+    } catch (...) {
+        destroyTree(root);
+        throw;
+    }
+    return root;
+}
+
+long long sumSubtree(const Node* root) {
+    long long sum = 0;
+    vector&lt;const Node*&gt; stack;
+    if (root) stack.push_back(root);
+    while (!stack.empty()) {
+        const Node* node = stack.back();
+        stack.pop_back();
+        const long long v = static_cast&lt;long long&gt;(node-&gt;value);
+        if ((v &gt; 0 &amp;&amp; sum &gt; LLONG_MAX - v) || (v &lt; 0 &amp;&amp; sum &lt; LLONG_MIN - v))
+            throw overflow_error(&quot;Переполнение суммы&quot;);
+        sum += v;
+        if (node-&gt;left) stack.push_back(node-&gt;left);
+        if (node-&gt;right) stack.push_back(node-&gt;right);
+    }
+    return sum;
+}
+
+void writeResults(const string&amp; filename, long long leftSum, long long rightSum) {
+    ofstream file(filename, ios::binary | ios::trunc);
+    if (!file.is_open()) {
+        throw runtime_error(&quot;Ошибка открытия выходного файла: &quot; + filename);
+    }
+    file &lt;&lt; &quot;left_sum=&quot; &lt;&lt; leftSum &lt;&lt; &quot;\n&quot; &lt;&lt; &quot;right_sum=&quot; &lt;&lt; rightSum;
+    file.close();
+    if (!file) throw runtime_error(&quot;Ошибка записи: &quot; + filename);
+}
+
+int main(int argc, char* argv[]) {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
+    if (argc != 1 &amp;&amp; argc != 3) {
+        cerr &lt;&lt; &quot;Usage: program [input.bin result.txt]\n&quot;;
+        return 1;
+    }
+    Node* root = nullptr;
+    try {
+        root = buildTree(readNumbers(argc == 1 ? &quot;input.bin&quot; : argv[1]));
+        if (!root) cout &lt;&lt; &quot;Входной файл пуст. Дерево отсутствует.\n&quot;;
+        const long long left = sumSubtree(root ? root-&gt;left : nullptr);
+        const long long right = sumSubtree(root ? root-&gt;right : nullptr);
+        writeResults(argc == 1 ? &quot;result.txt&quot; : argv[2], left, right);
+        cout &lt;&lt; &quot;left_sum=&quot; &lt;&lt; left &lt;&lt; &quot;\nright_sum=&quot; &lt;&lt; right &lt;&lt; &quot;\n&quot;;
+        destroyTree(root);
+        return 0;
+    } catch (const exception&amp; e) {
+        destroyTree(root);
+        cerr &lt;&lt; e.what() &lt;&lt; &quot;\n&quot;;
+        return 1;
+    }
+}
+</pre></details><details><summary>verify.py</summary><pre>from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
+import os
+os.chdir(Path(__file__).parent)
+def test(args,rc):
+    t=run([&#x27;program.exe&#x27;,*args],capture_output=True,encoding=&#x27;utf8&#x27;,timeout=10)
+    assert t.returncode==rc,(args,t.stderr)
+    return t.stdout+t.stderr
+with TemporaryDirectory() as temp:
+    src,out=Path(temp)/&#x27;in&#x27;,Path(temp)/&#x27;out&#x27;
+    assert &#x27;right_sum=37&#x27; in test([],0)
+    print(&#x27;PASS default input.bin -&gt; result.txt&#x27;)
+    good=[&#x27;&#x27;,&#x27;5&#x27;,&#x27;5|3|7&#x27;,&#x27;5|5|5&#x27;,&#x27;0|-2|+3|-2|0&#x27;,&#x27;1|2|3|4|5&#x27;,&#x27;5|4|3|2|1&#x27;,&#x27;8|3|10|1|6|14|4|7|13&#x27;,&#x27;8|3|10|1|6|14|4|7|13|8&#x27;,&#x27;0|-2147483648|2147483647&#x27;,&#x27;1|2147483647|2147483647&#x27;]
+    good += [f.read_text() for f in Path(&quot;tests&quot;).glob(&quot;*.txt&quot;) if not f.name.startswith(&quot;err&quot;)]
+    for data in dict.fromkeys(good):
+        src.write_bytes(data.encode())
+        nums=list(map(int,data.split(&#x27;|&#x27;))) if data else []
+        l=sum(n for n in nums[1:] if n&lt;nums[0])
+        r=sum(n for n in nums[1:] if n&gt;=nums[0])
+        want=f&#x27;left_sum={l}\nright_sum={r}&#x27;
+        text=test([src,out],0)
+        assert out.read_text().strip()==want and want in text
+        if not data: assert &#x27;отсутствует&#x27; in text
+        print(&#x27;PASS&#x27;,repr(data),l,r)
+    for data,pos in [(&#x27;|1&#x27;,1),(&#x27;1|&#x27;,2),(&#x27;1||2&#x27;,2),(&#x27;1|+|2&#x27;,2),(&#x27;1|2a|3&#x27;,2),(&#x27;1| 2|3&#x27;,2),(&#x27;1|2.5|3&#x27;,2),(&#x27;1|2\n&#x27;,2),(&#x27;2147483648&#x27;,1),(&#x27;-2147483649&#x27;,1),(&#x27;2|3|-&#x27;,3)]:
+        src.write_bytes(data.encode())
+        text=test([src,out],1)
+        assert f&#x27;№{pos}:&#x27; in text and out.read_text().strip()==want
+        print(&#x27;PASS&#x27;,repr(data),text.strip())
+    print(&#x27;PASS&#x27;,test([src.with_name(&#x27;none&#x27;),out],1).strip())
+    src.write_bytes(b&#x27;1&#x27;)
+    print(&#x27;PASS&#x27;,test([src,out/&#x27;none&#x27;],1).strip())
+    src.write_bytes(&#x27;|&#x27;.join(map(str,range(12000))).encode())
+    assert &#x27;right_sum=71994000&#x27; in test([src,out],0)
+    print(&#x27;PASS 12000 sorted nodes, right_sum=71994000&#x27;)
+</pre></details><h2>Практикум C++17: работы 1–11</h2><p>Полный практикум в папке <a href="practicum/">practicum</a>: 70 пояснений и 70 независимых демонстраций, итоговая программа работы 10, функции работы 11 (итеративная вставка, обход с явным стеком, проверка инварианта, удаление дерева без рекурсии, проверяемое сложение и потоковый ввод).</p><ul><li><a href="practicum/Отчет.docx">Полный отчёт по практикуму</a></li><li><a href="practicum/recheck-linux.txt">Повторная проверка: 70/70 упражнений, 20 автотестов работы 11, обе программы дали суммы 21 и 37.</a></li><li><a href="recheck-linux.txt">Повторная проверка основной программы из этого архива</a></li></ul><pre>cd practicum
+python verify_all.py</pre></main><script>document.addEventListener("input",e=>{let k=e.target.dataset.f;if(k)document.querySelectorAll("input").forEach(i=>{if(i.dataset.f===k)i.value=e.target.value})});window.onbeforeprint=()=>document.querySelectorAll("details").forEach(d=>d.open=true)</script></body></html>
