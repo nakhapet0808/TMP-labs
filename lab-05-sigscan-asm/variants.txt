@@ -1,0 +1,63 @@
+VARIANT=2
+Internal ctest changing into directory: /home/ubuntu/test-build
+Test project /home/ubuntu/test-build
+    Start 1: scanner
+1/1 Test #1: scanner ..........................   Passed    2.74 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.74 sec
+VARIANT=3
+Internal ctest changing into directory: /home/ubuntu/test-build
+Test project /home/ubuntu/test-build
+    Start 1: scanner
+1/1 Test #1: scanner ..........................   Passed    2.55 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.57 sec
+VARIANT=4
+Internal ctest changing into directory: /home/ubuntu/test-build
+Test project /home/ubuntu/test-build
+    Start 1: scanner
+1/1 Test #1: scanner ..........................   Passed    2.26 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.26 sec
+VARIANT=5
+Internal ctest changing into directory: /home/ubuntu/test-build
+Test project /home/ubuntu/test-build
+    Start 1: scanner
+1/1 Test #1: scanner ..........................   Passed    2.61 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.62 sec
+VARIANT=6
+Internal ctest changing into directory: /home/ubuntu/test-build
+Test project /home/ubuntu/test-build
+    Start 1: scanner
+1/1 Test #1: scanner ..........................   Passed    2.62 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.62 sec
+VARIANT=7
+Internal ctest changing into directory: /home/ubuntu/test-build
+Test project /home/ubuntu/test-build
+    Start 1: scanner
+1/1 Test #1: scanner ..........................   Passed    2.75 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.75 sec
+VARIANT=8
+Internal ctest changing into directory: /home/ubuntu/test-build
+Test project /home/ubuntu/test-build
+    Start 1: scanner
+1/1 Test #1: scanner ..........................   Passed    2.62 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.62 sec
