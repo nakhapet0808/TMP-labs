@@ -1,0 +1,13 @@
+MathLib.cpp
+   Создается библиотека MathLib.lib и объект MathLib.exp
+main_menu.cpp
+ArrayLib.cpp
+   Создается библиотека ArrayLib.lib и объект ArrayLib.exp
+client_array.cpp
+Geometry.cpp
+   Создается библиотека Geometry.lib и объект Geometry.exp
+client_geometry.cpp
+Statistics.cpp
+   Создается библиотека Statistics.lib и объект Statistics.exp
+client_stats.cpp
+BUILD OK

@@ -1,0 +1,22 @@
+Ошибка: деление на ноль
+PASS MathLib add 12
+PASS MathLib subtract 2
+PASS MathLib multiply 35
+PASS MathLib int_remainder 2
+PASS MathLib divide 3.5
+PASS MathLib divide 0.0
+PASS MathLib int_remainder 0
+PASS ArrayLib array_sum 20
+PASS ArrayLib array_min -2
+PASS ArrayLib array_max 10
+PASS ArrayLib array_average 4.0
+PASS ArrayLib count_greater 4
+PASS ArrayLib array_sum 0
+PASS Geometry rectangle_area 12.0
+PASS Geometry circle_area 12.566370614359172
+PASS Statistics stats_sum 31
+PASS Statistics stats_count_positive 5
+PASS Statistics stats_count_negative 3
+PASS Statistics stats_average 3.1
+PASS Statistics stats_version b'Statistics DLL version 1.0'
+20/20 exported calculation checks PASS; Windows loading not tested
