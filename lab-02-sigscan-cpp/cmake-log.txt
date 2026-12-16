@@ -1,0 +1,33 @@
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26300.
+-- The CXX compiler identification is MSVC 19.44.35230.0
+-- The C compiler identification is MSVC 19.44.35230.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (3.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: C:/Users/s3ol/Documents/Codex/2026-12-16/new-chat/work/cmake-release
+Версия MSBuild 17.14.60+43b635718 для .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule C:/Users/s3ol/Documents/Codex/2026-12-16/new-chat/work/labs/04_SIGSCAN_поиск_сигнатуры/CMakeLists.txt
+  miniz.c
+  miniz_tdef.c
+  miniz_tinfl.c
+  miniz_zip.c
+  Создание кода...
+  miniz.vcxproj -> C:\Users\student\Documents\Codex\2026-12-16\new-chat\work\cmake-release\Release\miniz.lib
+  Building Custom Rule C:/Users/s3ol/Documents/Codex/2026-12-16/new-chat/work/labs/04_SIGSCAN_поиск_сигнатуры/CMakeLists.txt
+  main.cpp
+  search.cpp
+  scanner.cpp
+  Создание кода...
+  sigscan.vcxproj -> C:\Users\student\Documents\Codex\2026-12-16\new-chat\work\cmake-release\Release\sigscan.exe
+  Building Custom Rule C:/Users/s3ol/Documents/Codex/2026-12-16/new-chat/work/labs/04_SIGSCAN_поиск_сигнатуры/CMakeLists.txt

@@ -1,0 +1,13 @@
+[*] vcvars: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat
+[*] compiling ...
+search.cpp
+scanner.cpp
+main.cpp
+Создание кода...
+Компиляция...
+miniz.c
+miniz_tdef.c
+miniz_tinfl.c
+miniz_zip.c
+Создание кода...
+BUILD OK -> build\sigscan.exe

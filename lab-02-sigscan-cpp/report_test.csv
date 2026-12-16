@@ -1,0 +1,10 @@
+samples_v01.zip!big/dump_large.bin;65528 2113535
+samples_v01.zip!bin/module_c.dat;0
+samples_v01.zip!bin/module_e.dat;26319
+samples_v01.zip!docs/inventory.csv;3109
+samples_v01.zip!docs/plan.txt;3609 8935 9249 10269
+samples_v01.zip!images/icon.bmp;1190
+samples_v01.zip!images/photo_02.jpg;1026 1295 1657 3446
+samples_v01.zip!logs/app_2025-10-01.log;6483
+samples_v01.zip!nested/backup.zip!inner/config.ini;1623
+samples_v01.zip!nested/deep/archive2.zip!level2.zip!payload.txt;758
