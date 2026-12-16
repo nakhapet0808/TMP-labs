@@ -1,0 +1,20 @@
+# Сборка и временные файлы
+**/build/
+**/cmake-build-*/
+**/node_modules/
+**/.idea/
+**/__pycache__/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.exp
+*.lib
+*.pdb
+*.ilk
+*.pyc
+.DS_Store
+.env
+*.pem
+*.key
